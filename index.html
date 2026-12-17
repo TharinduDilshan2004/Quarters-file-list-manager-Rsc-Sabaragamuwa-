@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NWSDB RSC Sabaragamuwa - Quarters File List</title>
+    <!-- Tailwind CSS with Class-based Dark Mode -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Inter & Noto Sans Sinhala -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans Sinhala', sans-serif;
+        }
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background-color: white !important;
+                color: #0f172a !important;
+            }
+            .print-shadow-none {
+                box-shadow: none !important;
+                border: 1px solid #e2e8f0 !important;
+                background-color: white !important;
+            }
+            table, th, td, tr {
+                background-color: white !important;
+                color: #0f172a !important;
+                border-color: #cbd5e1 !important;
+            }
+        }
+    </style>
+    <script>
+        if (localStorage.getItem('nwsdbTheme') === 'dark' || 
+           (!('nwsdbTheme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased transition-colors duration-200 min-h-screen flex flex-col">
+
+    <!-- Polished Header with Large NWSDB Sabaragamuwa Quarters Registry Logo -->
+    <header class="bg-gradient-to-r from-sky-950 via-sky-900 to-cyan-950 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 text-white shadow-lg no-print border-b border-sky-400/20 dark:border-slate-800 sticky top-0 z-30 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col lg:flex-row justify-between items-center gap-5">
+            
+            <div class="flex items-center gap-4 sm:gap-5 w-full lg:w-auto">
+                <!-- Large Logo Container (Click to Upload/Change Photo) -->
+                <div class="relative group shrink-0 cursor-pointer" onclick="document.getElementById('logo-upload').click()" title="Click to upload or change logo">
+                    <div class="absolute -inset-1 bg-gradient-to-tr from-sky-400 to-cyan-300 rounded-2xl blur opacity-40 group-hover:opacity-75 transition"></div>
+                    <div class="relative w-20 h-20 sm:w-24 sm:h-24 bg-white p-1 rounded-2xl shadow-xl flex items-center justify-center border border-sky-200 overflow-hidden">
+                        <img src="logo.jpg" id="header-logo-img" alt="NWSDB RSC Sabaragamuwa Quarters File Registry Logo"
+                             onerror="this.style.display='none'; document.getElementById('header-logo-fallback').style.display='flex';"
+                             class="w-full h-full object-contain rounded-xl">
+                        <div id="header-logo-fallback" style="display: none;" class="w-full h-full bg-gradient-to-br from-sky-500 to-cyan-600 items-center justify-center rounded-xl">
+                            <i data-lucide="droplets" class="w-9 h-9 text-white"></i>
+                        </div>
+
+                        <!-- Hover Overlay -->
+                        <div class="absolute inset-0 bg-slate-950/65 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-[11px] font-semibold text-white rounded-2xl">
+                            <i data-lucide="camera" class="w-4 h-4 mb-0.5 text-cyan-300"></i>
+                            <span>Change</span>
+                        </div>
+                    </div>
+                    <input type="file" id="logo-upload" accept="image/*" class="hidden" onchange="handleLogoUpload(event)">
+                </div>
+
+                <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center gap-1.5 bg-sky-400/15 text-sky-200 border border-sky-400/30 text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                            NWSDB · RSC SABARAGAMUWA
+                        </span>
+                        <span class="hidden sm:inline-block text-[11px] text-sky-300/80 font-medium">Official Registry</span>
+                    </div>
+                    <h1 id="app-title" class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight mt-1 text-white leading-tight">
+                        Quarters File List Manager
+                    </h1>
+                    <p id="app-subtitle" class="text-xs sm:text-sm text-sky-200/80 mt-0.5 leading-snug font-medium">
+                        National Water Supply & Drainage Board — Regional Support Centre (Sabaragamuwa)
+                    </p>
+                </div>
+            </div>
+            
+            <div class="flex flex-wrap items-center justify-end gap-2.5 w-full lg:w-auto">
+                <!-- Change Logo Button -->
+                <button onclick="document.getElementById('logo-upload').click()" title="Upload Logo / Photo" class="flex items-center gap-1.5 bg-white/10 hover:bg-white/15 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-100 px-3 py-2 rounded-xl text-xs font-medium border border-white/15 dark:border-slate-700 transition shadow-sm">
+                    <i data-lucide="image-plus" class="w-4 h-4 text-cyan-300"></i>
+                    <span class="hidden sm:inline" data-i18n="setPhoto">Logo</span>
+                </button>
+
+                <!-- Dark Mode Toggle -->
+                <button onclick="toggleDarkMode()" id="theme-toggle-btn" title="Toggle Dark Mode" class="flex items-center justify-center bg-white/10 hover:bg-white/15 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-100 p-2.5 rounded-xl border border-white/15 dark:border-slate-700 transition shadow-sm">
+                    <i data-lucide="moon" id="theme-icon-moon" class="w-4 h-4 text-amber-300 dark:hidden"></i>
+                    <i data-lucide="sun" id="theme-icon-sun" class="w-4 h-4 text-amber-400 hidden dark:block"></i>
+                </button>
+
+                <!-- Language Toggle -->
+                <button onclick="toggleLanguage()" class="flex items-center gap-2 bg-white/10 hover:bg-white/15 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-100 px-3.5 py-2 rounded-xl text-sm font-medium border border-white/15 dark:border-slate-700 transition shadow-sm">
+                    <i data-lucide="languages" class="w-4 h-4 text-cyan-300"></i>
+                    <span id="lang-btn-text">සිංහල</span>
+                </button>
+                
+                <!-- Export CSV -->
+                <button onclick="exportToCSV()" class="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-xl text-sm font-semibold transition shadow-sm shadow-emerald-950/30">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    <span data-i18n="exportCsv">Export CSV</span>
+                </button>
+
+                <!-- Print -->
+                <button onclick="window.print()" class="flex items-center gap-2 bg-slate-800/90 hover:bg-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 text-white px-4 py-2 rounded-xl text-sm font-semibold border border-white/10 transition shadow-sm">
+                    <i data-lucide="printer" class="w-4 h-4 text-sky-300"></i>
+                    <span data-i18n="print">Print</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1">
+        
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8 no-print">
+            <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400" data-i18n="totalFiles">Total Files</p>
+                    <p id="stat-total" class="text-3xl font-bold text-slate-900 dark:text-white mt-1.5">0</p>
+                </div>
+                <div class="bg-sky-50 dark:bg-sky-950/70 p-3.5 rounded-xl text-sky-600 dark:text-sky-400 border border-sky-100 dark:border-sky-900/60">
+                    <i data-lucide="files" class="w-6 h-6"></i>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400" data-i18n="occupied">Occupied</p>
+                    <p id="stat-occupied" class="text-3xl font-bold text-emerald-600 dark:text-emerald-400 mt-1.5">0</p>
+                </div>
+                <div class="bg-emerald-50 dark:bg-emerald-950/70 p-3.5 rounded-xl text-emerald-600 dark:text-emerald-400 border border-emerald-100 dark:border-emerald-900/60">
+                    <i data-lucide="home" class="w-6 h-6"></i>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400" data-i18n="vacant">Vacant</p>
+                    <p id="stat-vacant" class="text-3xl font-bold text-amber-600 dark:text-amber-400 mt-1.5">0</p>
+                </div>
+                <div class="bg-amber-50 dark:bg-amber-950/70 p-3.5 rounded-xl text-amber-600 dark:text-amber-400 border border-amber-100 dark:border-amber-900/60">
+                    <i data-lucide="door-open" class="w-6 h-6"></i>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400" data-i18n="maintenance">Under Maintenance</p>
+                    <p id="stat-maintenance" class="text-3xl font-bold text-rose-600 dark:text-rose-400 mt-1.5">0</p>
+                </div>
+                <div class="bg-rose-50 dark:bg-rose-950/70 p-3.5 rounded-xl text-rose-600 dark:text-rose-400 border border-rose-100 dark:border-rose-900/60">
+                    <i data-lucide="wrench" class="w-6 h-6"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls & Search Bar -->
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm mb-6 flex flex-col lg:flex-row justify-between items-center gap-4 no-print transition-colors">
+            <div class="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto flex-1">
+                <!-- Search Input -->
+                <div class="relative w-full sm:w-80">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
+                    <input type="text" id="search-input" onkeyup="renderTable()" placeholder="Search file no, quarters, or occupant..." 
+                        class="w-full pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-colors">
+                </div>
+
+                <!-- Status Filter -->
+                <select id="status-filter" onchange="renderTable()" class="w-full sm:w-44 py-2 px-3 bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 transition-colors">
+                    <option value="All" data-i18n="allStatuses">All Statuses</option>
+                    <option value="Occupied" data-i18n="occupied">Occupied</option>
+                    <option value="Vacant" data-i18n="vacant">Vacant</option>
+                    <option value="Maintenance" data-i18n="maintenance">Maintenance</option>
+                </select>
+
+                <!-- Grade/Type Filter -->
+                <select id="type-filter" onchange="renderTable()" class="w-full sm:w-52 py-2 px-3 bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 transition-colors">
+                    <option value="All" data-i18n="allTypes">All Categories</option>
+                    <option value="Executive / Engineer Quarters">Executive / Engineer Quarters</option>
+                    <option value="Staff / OIC Quarters">Staff / OIC Quarters</option>
+                    <option value="General / Labour Quarters">General / Labour Quarters</option>
+                </select>
+            </div>
+
+            <!-- Add New Button -->
+            <button onclick="openModal()" class="w-full lg:w-auto flex items-center justify-center gap-2 bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-500 hover:to-cyan-500 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition shadow-sm shadow-sky-900/20">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span data-i18n="addNewFile">Add New File</span>
+            </button>
+        </div>
+
+        <!-- Print Header (Only visible when printing) -->
+        <div class="hidden print:block mb-6 text-center border-b-2 border-slate-800 pb-4">
+            <img id="print-logo-img" src="logo.jpg" onerror="this.style.display='none'" class="w-24 h-24 object-contain mx-auto mb-2">
+            <h2 class="text-lg font-bold text-slate-800 uppercase">National Water Supply & Drainage Board — RSC (Sabaragamuwa)</h2>
+            <h3 class="text-base font-semibold text-slate-700">ජාතික ජල සම්පාදන හා ජලාපවහන මණ්ඩලය — ප්‍රාදේශීය ආධාරක මධ්‍යස්ථානය (සබරගමුව)</h3>
+            <h1 class="text-xl font-bold text-slate-900 mt-2">QUARTERS FILE REGISTRY / නිල නිවාස ගොනු ලේඛනය</h1>
+            <p class="text-xs text-slate-500 mt-1" id="print-date"></p>
+        </div>
+
+        <!-- Data Table -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm overflow-hidden print-shadow-none transition-colors">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50/90 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-800 text-[11px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
+                            <th class="py-3.5 px-4" data-i18n="thFileNo">File No</th>
+                            <th class="py-3.5 px-4" data-i18n="thQuartersNo">Quarters No / Scheme</th>
+                            <th class="py-3.5 px-4" data-i18n="thCategory">Category</th>
+                            <th class="py-3.5 px-4" data-i18n="thOccupant">Occupant Name & Designation</th>
+                            <th class="py-3.5 px-4" data-i18n="thDate">Allocation Date</th>
+                            <th class="py-3.5 px-4" data-i18n="thStatus">Status</th>
+                            <th class="py-3.5 px-4" data-i18n="thRack">File Location</th>
+                            <th class="py-3.5 px-4 text-right no-print" data-i18n="thActions">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="file-table-body" class="divide-y divide-slate-200/80 dark:divide-slate-800 text-sm">
+                        <!-- Dynamic rows will be injected here -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden py-14 text-center">
+                <div class="bg-slate-100 dark:bg-slate-800 w-12 h-12 rounded-2xl flex items-center justify-center mx-auto mb-3 text-slate-400">
+                    <i data-lucide="folder-open" class="w-6 h-6"></i>
+                </div>
+                <p class="text-slate-600 dark:text-slate-400 font-medium" data-i18n="noRecords">No quarters files found matching your criteria.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Subtle Footer -->
+    <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 text-xs text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between items-center gap-2 border-t border-slate-200/70 dark:border-slate-800/80 no-print">
+        <span>NWSDB — Regional Support Centre (Sabaragamuwa)</span>
+        <span>Data saved locally in browser</span>
+    </footer>
+
+    <!-- Add/Edit Modal -->
+    <div id="file-modal" class="fixed inset-0 bg-slate-950/60 dark:bg-black/75 backdrop-blur-sm hidden items-center justify-center z-50 p-4 no-print">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden">
+            <div class="px-6 py-4 bg-gradient-to-r from-sky-950 to-sky-900 dark:from-slate-950 dark:to-slate-900 text-white flex justify-between items-center border-b border-white/10">
+                <div>
+                    <p class="text-[10px] uppercase tracking-wider text-cyan-300 font-semibold">NWSDB · RSC Sabaragamuwa</p>
+                    <h3 id="modal-title" class="text-lg font-bold" data-i18n="modalAddTitle">Add Quarters File</h3>
+                </div>
+                <button onclick="closeModal()" class="text-slate-300 hover:text-white p-1 rounded-lg hover:bg-white/10 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            
+            <form id="file-form" onsubmit="saveFile(event)" class="p-6 space-y-4">
+                <input type="hidden" id="edit-id">
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase mb-1" data-i18n="lblFileNo">File Number *</label>
+                        <input type="text" id="fileNo" required placeholder="e.g., NWSDB/SAB/QTR/01" 
+                            class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase mb-1" data-i18n="lblQuartersNo">Quarters No / Scheme *</label>
+                        <input type="text" id="quartersNo" required placeholder="e.g., Q-01 (Ratnapura)" 
+                            class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase mb-1" data-i18n="lblCategory">Category / Grade</label>
+                        <select id="category" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                            <option value="Executive / Engineer Quarters">Executive / Engineer Quarters</option>
+                            <option value="Staff / OIC Quarters">Staff / OIC Quarters</option>
+                            <option value="General / Labour Quarters">General / Labour Quarters</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase mb-1" data-i18n="lblStatus">Status *</label>
+                        <select id="status" onchange="toggleOccupantFields()" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                            <option value="Occupied">Occupied</option>
+                            <option value="Vacant">Vacant</option>
+                            <option value="Maintenance">Maintenance</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="occupant-section" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase mb-1" data-i18n="lblOccupant">Occupant Name</label>
+                        <input type="text" id="occupant" placeholder="e.g., Eng. K.A. Perera" 
+                            class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase mb-1" data-i18n="lblDesignation">Designation</label>
+                            <input type="text" id="designation" placeholder="e.g., Area Engineer / OIC" 
+                                class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase mb-1" data-i18n="lblDate">Allocation Date</label>
+                            <input type="date" id="allocDate" 
+                                class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase mb-1" data-i18n="lblRack">Physical File Location / Cabinet</label>
+                    <input type="text" id="rackLocation" placeholder="e.g., Admin Branch - Cabinet 02" 
+                        class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase mb-1" data-i18n="lblRemarks">Remarks / Notes</label>
+                    <textarea id="remarks" rows="2" placeholder="Any special notes regarding keys, inventory, or repairs..." 
+                        class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none"></textarea>
+                </div>
+
+                <div class="pt-3 flex justify-end gap-3 border-t border-slate-200 dark:border-slate-800">
+                    <button type="button" onclick="closeModal()" class="px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl transition" data-i18n="cancel">Cancel</button>
+                    <button type="submit" class="px-5 py-2 text-sm font-semibold text-white bg-sky-600 hover:bg-sky-500 rounded-xl transition shadow-sm" data-i18n="saveFile">Save File</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function applySavedLogo() {
+            const savedLogo = localStorage.getItem('nwsdbHeaderLogo');
+            const imgEl = document.getElementById('header-logo-img');
+            const printImgEl = document.getElementById('print-logo-img');
+            const fallbackEl = document.getElementById('header-logo-fallback');
+
+            if (savedLogo) {
+                imgEl.src = savedLogo;
+                imgEl.style.display = 'block';
+                fallbackEl.style.display = 'none';
+                if (printImgEl) {
+                    printImgEl.src = savedLogo;
+                    printImgEl.style.display = 'block';
+                }
+            }
+        }
+
+        function handleLogoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 240;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height) {
+                        if (width > maxDim) {
+                            height *= maxDim / width;
+                            width = maxDim;
+                        }
+                    } else {
+                        if (height > maxDim) {
+                            width *= maxDim / height;
+                            height = maxDim;
+                        }
+                    }
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
+                    localStorage.setItem('nwsdbHeaderLogo', dataUrl);
+                    applySavedLogo();
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            localStorage.setItem('nwsdbTheme', isDark ? 'dark' : 'light');
+        }
+
+        const translations = {
+            en: {
+                appTitle: "Quarters File List Manager",
+                appSubtitle: "National Water Supply & Drainage Board — Regional Support Centre (Sabaragamuwa)",
+                setPhoto: "Logo",
+                langBtn: "සිංහල",
+                exportCsv: "Export CSV",
+                print: "Print",
+                totalFiles: "Total Files",
+                occupied: "Occupied",
+                vacant: "Vacant",
+                maintenance: "Under Maintenance",
+                allStatuses: "All Statuses",
+                allTypes: "All Categories",
+                addNewFile: "Add New File",
+                thFileNo: "File No",
+                thQuartersNo: "Quarters No / Scheme",
+                thCategory: "Category",
+                thOccupant: "Occupant & Designation",
+                thDate: "Allocation Date",
+                thStatus: "Status",
+                thRack: "File Location",
+                thActions: "Actions",
+                noRecords: "No quarters files found matching your criteria.",
+                modalAddTitle: "Add Quarters File",
+                modalEditTitle: "Edit Quarters File",
+                lblFileNo: "File Number *",
+                lblQuartersNo: "Quarters No / Scheme *",
+                lblCategory: "Category / Grade",
+                lblStatus: "Status *",
+                lblOccupant: "Occupant Name",
+                lblDesignation: "Designation",
+                lblDate: "Allocation Date",
+                lblRack: "Physical File Location / Cabinet",
+                lblRemarks: "Remarks / Notes",
+                cancel: "Cancel",
+                saveFile: "Save File",
+                searchPlaceholder: "Search file no, quarters, scheme, or occupant..."
+            },
+            si: {
+                appTitle: "නිල නිවාස ගොනු කළමනාකරණ පද්ධතිය",
+                appSubtitle: "ජාතික ජල සම්පාදන හා ජලාපවහන මණ්ඩලය — ප්‍රාදේශීය ආධාරක මධ්‍යස්ථානය (සබරගමුව)",
+                setPhoto: "ලාංඡනය",
+                langBtn: "English",
+                exportCsv: "CSV බාගත කරන්න",
+                print: "මුද්‍රණය කරන්න",
+                totalFiles: "මුළු ගොනු සංඛ්‍යාව",
+                occupied: "පදිංචි වී ඇත",
+                vacant: "පුරප්පාඩු (හිස්)",
+                maintenance: "අලුත්වැඩියා වෙමින් පවතී",
+                allStatuses: "සියලුම තත්ත්වයන්",
+                allTypes: "සියලුම කාණ්ඩ",
+                addNewFile: "නව ගොනුවක් එක් කරන්න",
+                thFileNo: "ගොනු අංකය",
+                thQuartersNo: "නිවාස අංකය / ක්‍රමය",
+                thCategory: "කාණ්ඩය",
+                thOccupant: "පදිංචිකරු සහ තනතුර",
+                thDate: "ලබාදුන් දිනය",
+                thStatus: "තත්ත්වය",
+                thRack: "ගොනුව ඇති ස්ථානය",
+                thActions: "ක්‍රියාමාර්ග",
+                noRecords: "ඔබ සෙවූ තොරතුරු වලට ගැලපෙන ගොනු හමු නොවීය.",
+                modalAddTitle: "නව නිල නිවාස ගොනුවක් එක් කරන්න",
+                modalEditTitle: "ගොනු තොරතුරු සංශෝධනය කරන්න",
+                lblFileNo: "ගොනු අංකය *",
+                lblQuartersNo: "නිල නිවාස අංකය / ජල යෝජනා ක්‍රමය *",
+                lblCategory: "කාණ්ඩය / ශ්‍රේණිය",
+                lblStatus: "වත්මන් තත්ත්වය *",
+                lblOccupant: "පදිංචිකරුගේ නම",
+                lblDesignation: "තනතුර",
+                lblDate: "නිවාසය ලබාදුන් දිනය",
+                lblRack: "ගොනුව තබා ඇති ස්ථානය (කැබිනට් අංකය)",
+                lblRemarks: "විශේෂ සටහන්",
+                cancel: "අවලංගු කරන්න",
+                saveFile: "සුරකින්න",
+                searchPlaceholder: "ගොනු අංකය, නිවාස අංකය හෝ නම සොයන්න..."
+            }
+        };
+
+        let currentLang = 'en';
+
+        // Demo/sample data for portfolio/interview presentation
+        const defaultData = [
+            {
+                id: '1',
+                fileNo: 'NWSDB/SAB/QTR/01',
+                quartersNo: 'Q-01 (Ratnapura)',
+                category: 'Executive / Engineer Quarters',
+                occupant: 'Sample Officer A',
+                designation: 'Area Engineer',
+                allocDate: '2025-03-15',
+                status: 'Occupied',
+                rackLocation: 'Cabinet A - Rack 01',
+                remarks: 'Sample record for demonstration.'
+            },
+            {
+                id: '2',
+                fileNo: 'NWSDB/SAB/QTR/02',
+                quartersNo: 'Q-02 (Kegalle)',
+                category: 'Staff / OIC Quarters',
+                occupant: 'Sample Officer B',
+                designation: 'Officer In Charge',
+                allocDate: '2025-08-01',
+                status: 'Occupied',
+                rackLocation: 'Cabinet A - Rack 01',
+                remarks: 'Sample record for demonstration.'
+            },
+            {
+                id: '3',
+                fileNo: 'NWSDB/SAB/QTR/03',
+                quartersNo: 'Q-03 (Balangoda)',
+                category: 'Staff / OIC Quarters',
+                occupant: '',
+                designation: '',
+                allocDate: '',
+                status: 'Vacant',
+                rackLocation: 'Cabinet A - Rack 02',
+                remarks: 'Available for allocation.'
+            },
+            {
+                id: '4',
+                fileNo: 'NWSDB/SAB/QTR/04',
+                quartersNo: 'Q-04 (Embilipitiya)',
+                category: 'General / Labour Quarters',
+                occupant: '',
+                designation: '',
+                allocDate: '',
+                status: 'Maintenance',
+                rackLocation: 'Cabinet B - Rack 01',
+                remarks: 'Routine maintenance in progress.'
+            }
+        ];
+
+        let files = JSON.parse(localStorage.getItem('nwsdbSabQuartersFiles')) || defaultData;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            applySavedLogo();
+            lucide.createIcons();
+            document.getElementById('print-date').innerText = `Generated on: ${new Date().toLocaleDateString()}`;
+            renderTable();
+        });
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'si' : 'en';
+            const t = translations[currentLang];
+            
+            document.getElementById('app-title').innerText = t.appTitle;
+            document.getElementById('app-subtitle').innerText = t.appSubtitle;
+            document.getElementById('lang-btn-text').innerText = t.langBtn;
+            document.getElementById('search-input').placeholder = t.searchPlaceholder;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) el.innerText = t[key];
+            });
+
+            renderTable();
+        }
+
+        function updateStats() {
+            document.getElementById('stat-total').innerText = files.length;
+            document.getElementById('stat-occupied').innerText = files.filter(f => f.status === 'Occupied').length;
+            document.getElementById('stat-vacant').innerText = files.filter(f => f.status === 'Vacant').length;
+            document.getElementById('stat-maintenance').innerText = files.filter(f => f.status === 'Maintenance').length;
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('file-table-body');
+            const emptyState = document.getElementById('empty-state');
+            const searchQuery = document.getElementById('search-input').value.toLowerCase();
+            const statusFilter = document.getElementById('status-filter').value;
+            const typeFilter = document.getElementById('type-filter').value;
+
+            const filteredFiles = files.filter(file => {
+                const matchesSearch = 
+                    file.fileNo.toLowerCase().includes(searchQuery) ||
+                    file.quartersNo.toLowerCase().includes(searchQuery) ||
+                    (file.occupant && file.occupant.toLowerCase().includes(searchQuery)) ||
+                    (file.rackLocation && file.rackLocation.toLowerCase().includes(searchQuery));
+                
+                const matchesStatus = statusFilter === 'All' || file.status === statusFilter;
+                const matchesType = typeFilter === 'All' || file.category === typeFilter;
+
+                return matchesSearch && matchesStatus && matchesType;
+            });
+
+            tbody.innerHTML = '';
+
+            if (filteredFiles.length === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                
+                filteredFiles.forEach(file => {
+                    const statusBadge = getStatusBadge(file.status);
+                    const occupantInfo = file.status === 'Occupied' && file.occupant 
+                        ? `<div class="font-medium text-slate-900 dark:text-slate-100">${file.occupant}</div><div class="text-xs text-slate-500 dark:text-slate-400">${file.designation || '-'}</div>`
+                        : `<span class="text-slate-400 dark:text-slate-500 italic text-xs">—</span>`;
+
+                    const row = `
+                        <tr class="hover:bg-sky-50/40 dark:hover:bg-slate-800/60 transition-colors">
+                            <td class="py-3.5 px-4 font-semibold text-sky-700 dark:text-sky-400 whitespace-nowrap">${file.fileNo}</td>
+                            <td class="py-3.5 px-4 font-medium text-slate-800 dark:text-slate-200 whitespace-nowrap">${file.quartersNo}</td>
+                            <td class="py-3.5 px-4 text-slate-600 dark:text-slate-400 text-xs whitespace-nowrap">${file.category}</td>
+                            <td class="py-3.5 px-4">${occupantInfo}</td>
+                            <td class="py-3.5 px-4 text-slate-600 dark:text-slate-400 whitespace-nowrap">${file.allocDate || '—'}</td>
+                            <td class="py-3.5 px-4 whitespace-nowrap">${statusBadge}</td>
+                            <td class="py-3.5 px-4 text-slate-600 dark:text-slate-300 text-xs">
+                                <span class="inline-flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg text-slate-700 dark:text-slate-300 font-medium border border-slate-200/70 dark:border-slate-700">
+                                    <i data-lucide="archive" class="w-3.5 h-3.5 text-sky-600 dark:text-sky-400"></i> ${file.rackLocation || 'N/A'}
+                                </span>
+                            </td>
+                            <td class="py-3.5 px-4 text-right whitespace-nowrap no-print">
+                                <button onclick="editFile('${file.id}')" title="Edit" class="p-1.5 text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/60 rounded-lg transition">
+                                    <i data-lucide="edit-2" class="w-4 h-4"></i>
+                                </button>
+                                <button onclick="deleteFile('${file.id}')" title="Delete" class="p-1.5 text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 rounded-lg transition ml-1">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                    tbody.insertAdjacentHTML('beforeend', row);
+                });
+            }
+
+            updateStats();
+            lucide.createIcons();
+        }
+
+        function getStatusBadge(status) {
+            if (status === 'Occupied') {
+                return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Occupied</span>`;
+            } else if (status === 'Vacant') {
+                return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800/60"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Vacant</span>`;
+            } else {
+                return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-800/60"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>Maintenance</span>`;
+            }
+        }
+
+        function openModal(isEdit = false) {
+            const modal = document.getElementById('file-modal');
+            const title = document.getElementById('modal-title');
+            title.innerText = isEdit ? translations[currentLang].modalEditTitle : translations[currentLang].modalAddTitle;
+            
+            if (!isEdit) {
+                document.getElementById('file-form').reset();
+                document.getElementById('edit-id').value = '';
+            }
+            toggleOccupantFields();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('file-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function toggleOccupantFields() {
+            const status = document.getElementById('status').value;
+            const occupantSection = document.getElementById('occupant-section');
+            if (status === 'Occupied') {
+                occupantSection.classList.remove('opacity-50');
+            } else {
+                occupantSection.classList.add('opacity-50');
+            }
+        }
+
+        function saveFile(event) {
+            event.preventDefault();
+            
+            const id = document.getElementById('edit-id').value;
+            const status = document.getElementById('status').value;
+
+            const fileData = {
+                id: id || Date.now().toString(),
+                fileNo: document.getElementById('fileNo').value.trim(),
+                quartersNo: document.getElementById('quartersNo').value.trim(),
+                category: document.getElementById('category').value,
+                status: status,
+                occupant: status === 'Occupied' ? document.getElementById('occupant').value.trim() : '',
+                designation: status === 'Occupied' ? document.getElementById('designation').value.trim() : '',
+                allocDate: status === 'Occupied' ? document.getElementById('allocDate').value : '',
+                rackLocation: document.getElementById('rackLocation').value.trim(),
+                remarks: document.getElementById('remarks').value.trim()
+            };
+
+            if (id) {
+                const index = files.findIndex(f => f.id === id);
+                if (index !== -1) files[index] = fileData;
+            } else {
+                files.unshift(fileData);
+            }
+
+            localStorage.setItem('nwsdbSabQuartersFiles', JSON.stringify(files));
+            closeModal();
+            renderTable();
+        }
+
+        function editFile(id) {
+            const file = files.find(f => f.id === id);
+            if (!file) return;
+
+            document.getElementById('edit-id').value = file.id;
+            document.getElementById('fileNo').value = file.fileNo;
+            document.getElementById('quartersNo').value = file.quartersNo;
+            document.getElementById('category').value = file.category;
+            document.getElementById('status').value = file.status;
+            document.getElementById('occupant').value = file.occupant || '';
+            document.getElementById('designation').value = file.designation || '';
+            document.getElementById('allocDate').value = file.allocDate || '';
+            document.getElementById('rackLocation').value = file.rackLocation || '';
+            document.getElementById('remarks').value = file.remarks || '';
+
+            openModal(true);
+        }
+
+        function deleteFile(id) {
+            const msg = currentLang === 'en' 
+                ? 'Are you sure you want to delete this file record?' 
+                : 'ඔබට මෙම ගොනු වාර්තාව මැකීමට අවශ්‍ය බව විශ්වාසද?';
+                
+            if (confirm(msg)) {
+                files = files.filter(f => f.id !== id);
+                localStorage.setItem('nwsdbSabQuartersFiles', JSON.stringify(files));
+                renderTable();
+            }
+        }
+
+        function exportToCSV() {
+            const headers = ['File No', 'Quarters No / Scheme', 'Category', 'Status', 'Occupant Name', 'Designation', 'Allocation Date', 'File Location', 'Remarks'];
+            const rows = files.map(f => [
+                `"${f.fileNo}"`,
+                `"${f.quartersNo}"`,
+                `"${f.category}"`,
+                `"${f.status}"`,
+                `"${f.occupant || ''}"`,
+                `"${f.designation || ''}"`,
+                `"${f.allocDate || ''}"`,
+                `"${f.rackLocation || ''}"`,
+                `"${f.remarks || ''}"`
+            ]);
+
+            const csvContent = "data:text/csv;charset=utf-8," 
+                + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `NWSDB_RSC_Sabaragamuwa_Quarters_Files_${new Date().toISOString().slice(0,10)}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
